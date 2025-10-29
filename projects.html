@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Projects – Rainbow School</title>
+  <link rel="stylesheet" href="style.css">
+
+  <style>
+    /* ===== Card Image Section ===== */
+    /* ===== Card Image Section ===== */
+.card-images {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  border-radius: 15px;
+  margin-bottom: 15px;
+  height: 200px; /* Increased box height */
+}
+
+.card-images img {
+  width: 100%;
+  height: 200px; /* Increased image height */
+  object-fit: cover;
+  border-radius: 15px;
+  display: none;
+  cursor: pointer;
+  transition: opacity 0.5s ease;
+}
+
+.card-images img.active {
+  display: block;
+  opacity: 1;
+}
+
+
+
+    .arrow-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(255, 128, 171, 0.9);
+      border: none;
+      color: white;
+      font-size: 1.5rem;
+      border-radius: 50%;
+      width: 35px;
+      height: 35px;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    .arrow-btn:hover {
+      background: #f50057;
+    }
+
+    .prev-btn { left: 10px; }
+    .next-btn { right: 10px; }
+
+    /* ===== Fullscreen Viewer ===== */
+    .fullscreen-view {
+      display: none;
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(0, 0, 0, 0.9);
+      justify-content: center;
+      align-items: center;
+      z-index: 999;
+    }
+
+    .fullscreen-view img {
+      max-width: 90%;
+      max-height: 90%;
+      border-radius: 10px;
+      box-shadow: 0 0 20px rgba(255, 255, 255, 0.3);
+    }
+
+    .close-btn {
+      position: absolute;
+      top: 30px;
+      right: 40px;
+      background: transparent;
+      border: none;
+      color: white;
+      font-size: 2rem;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="logo">🌈 Rainbow School</div>
+  <nav>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="programs.html">Programs</a></li>
+      <li><a href="admissions.html">Admissions</a></li>
+      <li><a href="activities.html">Activities</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<section class="page">
+  <h2>Student Projects</h2>
+  <p>Our students express creativity and innovation through practical projects that connect learning with real-life experiences.</p>
+
+  <div class="program-cards">
+
+    <div class="card">
+      <div class="card-images">
+        <img src="images/projects2.jpg" class="active" alt="Science Project">
+        <img src="images/projects.jpg" alt="Science Project 2">
+        <img src="images/projects3.jpg" alt="Project 3">
+        <button class="arrow-btn prev-btn">‹</button>
+        <button class="arrow-btn next-btn">›</button>
+      </div>
+      <h3>Projects Exhibition</h3>
+      <p>Students built working models to demonstrate renewable energy, water cycles, and scientific concepts.</p>
+    </div>
+
+    <div class="card">
+      <div class="card-images">
+        <img src="images/robotics.jpg" class="active" alt="Robotics Project">
+        <img src="images/robotics2.jpg" alt="Robotics Demo">
+        <button class="arrow-btn prev-btn">‹</button>
+        <button class="arrow-btn next-btn">›</button>
+      </div>
+      <h3>New Launching Robotics Project in progress</h3>
+      <p>Young innovators designed simple robots to explore sensors, motion, and automation.</p>
+    </div>
+
+    <div class="card">
+      <div class="card-images">
+        <img src="images/art_project.jpg" class="active" alt="Art and Craft">
+        <img src="images/art_project2.jpg" alt="Craft Showcase">
+        <button class="arrow-btn prev-btn">‹</button>
+        <button class="arrow-btn next-btn">›</button>
+      </div>
+      <h3>Art & Craft Showcase</h3>
+      <p>Students displayed their creativity through eco-friendly craft models, paintings, and 3D designs.</p>
+    </div>
+
+  </div>
+  <a href="programs.html" class="next-btn">Next →</a>
+
+</section>
+
+<!-- ===== Fullscreen Viewer ===== -->
+<div class="fullscreen-view" id="fullscreenView">
+  <button class="close-btn" id="closeBtn">&times;</button>
+  <img src="" alt="Full View" id="fullImage">
+</div>
+
+<script>
+  // Image switching logic
+  document.querySelectorAll('.card-images').forEach(card => {
+    const images = card.querySelectorAll('img');
+    const nextBtn = card.querySelector('.next-btn');
+    const prevBtn = card.querySelector('.prev-btn');
+    let index = 0;
+
+    nextBtn.addEventListener('click', () => {
+      images[index].classList.remove('active');
+      index = (index + 1) % images.length;
+      images[index].classList.add('active');
+    });
+
+    prevBtn.addEventListener('click', () => {
+      images[index].classList.remove('active');
+      index = (index - 1 + images.length) % images.length;
+      images[index].classList.add('active');
+    });
+
+    // Open image in fullscreen on click
+    images.forEach(img => {
+      img.addEventListener('click', () => {
+        const fullView = document.getElementById('fullscreenView');
+        const fullImage = document.getElementById('fullImage');
+        fullImage.src = img.src;
+        fullView.style.display = 'flex';
+      });
+    });
+  });
+
+  // Close fullscreen on click
+  document.getElementById('closeBtn').addEventListener('click', () => {
+    document.getElementById('fullscreenView').style.display = 'none';
+  });
+
+  // Close fullscreen when clicking outside image
+  document.getElementById('fullscreenView').addEventListener('click', (e) => {
+    if (e.target.id === 'fullscreenView') {
+      document.getElementById('fullscreenView').style.display = 'none';
+    }
+  });
+</script>
+
+</body>
+</html>

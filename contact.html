@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact – Rainbow School</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body {
+      margin: 0;
+      font-family: "Poppins", sans-serif;
+      background: linear-gradient(135deg, #fff4f7, #e0f7fa);
+      min-height: 100vh;
+    }
+
+    header {
+      background: linear-gradient(90deg, #ff80ab, #81d4fa);
+      padding: 15px 40px;
+      color: white;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+    }
+
+    header .logo {
+      font-weight: bold;
+      font-size: 1.5em;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 25px;
+      margin: 0;
+      padding: 0;
+    }
+
+    nav ul li a {
+      color: white;
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    nav ul li a.active {
+      border-bottom: 2px solid white;
+      padding-bottom: 3px;
+    }
+
+    .page {
+      text-align: center;
+      padding: 60px 20px;
+    }
+
+    .page h2 {
+      color: #333;
+      font-size: 2em;
+    }
+
+    .contact-info {
+      margin: 30px auto;
+      max-width: 650px;
+      background: white;
+      padding: 25px;
+      border-radius: 16px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+      text-align: left;
+      line-height: 1.7;
+    }
+
+    .contact-form {
+      margin: 40px auto;
+      max-width: 520px;
+      background: white;
+      padding: 30px;
+      border-radius: 16px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .contact-form:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 6px 18px rgba(0,0,0,0.15);
+    }
+
+    .contact-form input,
+    .contact-form textarea,
+    .contact-form select {
+      padding: 12px;
+      font-size: 1em;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      width: 100%;
+      transition: border-color 0.3s ease;
+    }
+
+    .contact-form input:focus,
+    .contact-form textarea:focus,
+    .contact-form select:focus {
+      border-color: #81d4fa;
+      outline: none;
+    }
+
+    .contact-form textarea {
+      resize: vertical;
+      height: 120px;
+    }
+
+    .btn {
+      background-color: #25D366;
+      color: white;
+      border: none;
+      padding: 12px;
+      border-radius: 8px;
+      font-size: 1em;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: 0.3s;
+    }
+
+    .btn:hover {
+      background-color: #1da851;
+      transform: scale(1.03);
+    }
+
+    .btn img {
+      width: 20px;
+      height: 20px;
+    }
+
+    /* Next Button Style */
+    .next-btn {
+      display: inline-block;
+      margin-top: 30px;
+      background: linear-gradient(90deg, #ff80ab, #81d4fa);
+      color: white;
+      text-decoration: none;
+      padding: 12px 25px;
+      border-radius: 8px;
+      font-weight: 600;
+      transition: 0.3s;
+    }
+
+    .next-btn:hover {
+      background: linear-gradient(90deg, #ff5c8d, #4fc3f7);
+      transform: translateY(-2px);
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="logo">🌈 Rainbow School</div>
+  <nav>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="programs.html">Programs</a></li>
+      <li><a href="admissions.html">Admissions</a></li>
+      <li><a href="contact.html" class="active">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<section class="page contact-page">
+  <h2>📞 Contact Us</h2>
+  <p>We’d love to hear from you!  
+     For admissions, or general info — reach out anytime.</p>
+
+  <div class="contact-info">
+    <p><strong>🏫 Address:</strong> Rainbow School, Somisetti Vari Street - 17th ward, 
+       Near Sai Baba Temple, Isukapalli, Repalle, Bapatla District.</p>
+    <p><strong>📞 Phone:</strong> 9441130394, 7989701742</p>
+    <p><strong>✉️ Email:</strong> snehasaisri1@gmail.com</p>
+  </div>
+
+  <!-- WhatsApp Contact Form -->
+  <form class="contact-form" onsubmit="sendWhatsApp(event)">
+    <input type="text" id="name" placeholder="Your Name" required>
+    <input type="email" id="email" placeholder="Your Email" required>
+    <textarea id="message" placeholder="Your Message" required></textarea>
+
+    <select id="whatsappNumber" required>
+      <option value="9441130394">Office Number 1</option>
+      <option value="7989701742">Office Number 2</option>
+    </select>
+
+    <button type="submit" class="btn">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="WhatsApp">
+      Send via WhatsApp
+    </button>
+  </form>
+
+  <a href="index.html" class="next-btn">Next →</a>
+</section>
+
+<script>
+function sendWhatsApp(event) {
+  event.preventDefault();
+  const name = document.getElementById("name").value;
+  const email = document.getElementById("email").value;
+  const message = document.getElementById("message").value;
+  const phoneNumber = document.getElementById("whatsappNumber").value;
+
+  const text = `Hello Rainbow School,%0AThis is ${name}.%0AEmail: ${email}%0A%0A${message}`;
+  const url = `https://wa.me/91${phoneNumber}?text=${text}`;
+  window.open(url, "_blank");
+}
+</script>
+
+</body>
+</html>

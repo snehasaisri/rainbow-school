@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Campus Environment – Rainbow School</title>
+  <link rel="stylesheet" href="style.css">
+
+  <style>
+    body {
+      margin: 0;
+      font-family: "Poppins", sans-serif;
+      background-color: #fffafc;
+    }
+
+    header {
+      background: linear-gradient(90deg, #ff80ab, #81d4fa);
+      padding: 15px 40px;
+      color: white;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    header .logo {
+      font-weight: bold;
+      font-size: 22px;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 20px;
+      margin: 0;
+      padding: 0;
+    }
+
+    nav ul li a {
+      text-decoration: none;
+      color: white;
+      font-weight: 500;
+      transition: 0.3s;
+    }
+
+    nav ul li a:hover,
+    nav ul li a.active {
+      color: #222;
+      background: white;
+      padding: 6px 12px;
+      border-radius: 8px;
+    }
+
+    section.page {
+      padding: 40px;
+      text-align: center;
+    }
+
+    h2 {
+      color: #444;
+      margin-bottom: 10px;
+    }
+
+    p {
+      color: #666;
+      margin-bottom: 30px;
+    }
+
+    /* --- Cards in a row --- */
+    .program-cards {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 30px;
+    }
+
+    .card {
+      background: #fff;
+      border-radius: 16px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+      width: 320px;
+      padding: 20px;
+      text-align: center;
+    }
+
+    .card img {
+  width: 100%;
+  height: 250px;
+  object-fit: cover;
+  border-radius: 12px;
+  cursor: pointer;
+}
+
+.card img:hover {
+  transform: none; /* No zoom on hover */
+}
+
+.card-images img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: none;
+  cursor: pointer;
+  transition: none; /* Keeps images stable while sliding */
+}
+
+    .card-images img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: none;
+      cursor: pointer;
+    }
+
+    .card-images img.active {
+      display: block;
+    }
+
+   /* --- Image Slider Buttons (Soft Pink Theme) --- */
+    /* --- Image Slider Buttons (Match Heading Color #444) --- */
+.arrow-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background-color: #f8bbd0; /* very light pink background */
+  border: none;
+  font-size: 24px;
+  cursor: pointer;
+  padding: 8px 14px;
+  border-radius: 50%;
+  color: #444; /* same as heading color */
+  font-weight: bold;
+  transition: 0.3s;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.1);
+}
+
+.arrow-btn:hover {
+  background-color: #f48fb1; /* slightly deeper pink hover */
+  transform: translateY(-50%) scale(1.1);
+  color: #222; /* slightly darker on hover */
+}
+
+.prev-btn {
+  left: 10px;
+}
+
+.next-btn {
+  right: 10px;
+}
+
+    /* --- Video Section --- */
+    .video-section {
+      margin-top: 60px;
+      text-align: center;
+    }
+
+    .video-section iframe {
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+      width: 90%;
+      max-width: 700px;
+      height: 400px;
+    }
+
+    /* --- Popup (Lightbox) --- */
+    .image-popup {
+      display: none;
+      position: fixed;
+      z-index: 1000;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.8);
+      justify-content: center;
+      align-items: center;
+    }
+
+    .popup-content {
+      position: relative;
+      max-width: 90%;
+      max-height: 90%;
+    }
+
+    .popup-content img {
+      width: 100%;
+      height: auto;
+      border-radius: 12px;
+    }
+
+    .close-popup {
+      position: absolute;
+      top: -30px;
+      right: -10px;
+      font-size: 30px;
+      color: white;
+      cursor: pointer;
+      background: rgba(0, 0, 0, 0.5);
+      border-radius: 50%;
+      padding: 5px 12px;
+    }
+  </style>
+</head>
+<body>
+
+<body>
+
+<header>
+  <div class="logo">🌈 Rainbow School</div>
+  <nav>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="programs.html">Programs</a></li>
+      <li><a href="admissions.html">Admissions</a></li>
+      <li><a href="activities.html">Activities</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<section class="page">
+  <h2>Campus Environment</h2>
+  <p>Rainbow School provides a peaceful, green, and engaging learning environment where students grow intellectually and emotionally.</p>
+
+  <div class="program-cards">
+
+    <!-- CARD 1 -->
+    <div class="card">
+      <div class="card-images">
+        <img src="images/classroom1.jpg" class="active" alt="Class Rooms">
+        <img src="images/degitalclass.jpg" alt="Digital Classes">
+        <img src="images/campus3.jpg" alt="Nature View">
+        <button class="arrow-btn prev-btn">‹</button>
+        <button class="arrow-btn next-btn">›</button>
+      </div>
+      <h3>Beautiful Green Campus</h3>
+      <p>Our eco-friendly campus has gardens, trees, and open spaces that inspire students to connect with nature and classes.</p>
+    </div>
+
+    <!-- CARD 2 -->
+    <div class="card">
+      <div class="card-images">
+        <img src="images/ground1.jpg" class="active" alt="Play Area">
+        <img src="images/ground2.jpg" alt="Sports Field">
+        <img src="images/playground3.jpg" alt="Children Playing">
+        <button class="arrow-btn prev-btn">‹</button>
+        <button class="arrow-btn next-btn">›</button>
+      </div>
+      <h3>Playgrounds & Sports Area</h3>
+      <p>Our spacious playground provides students with a safe and joyful space to play, exercise, and develop teamwork skills.</p>
+    </div>
+
+    <!-- CARD 3 -->
+    <div class="card">
+      <div class="card-images">
+        <img src="images/studyhrs.jpg" class="active" alt="Study Hours">
+        <img src="images/study.jpg" alt="Reading Hall">
+        <button class="arrow-btn prev-btn">‹</button>
+        <button class="arrow-btn next-btn">›</button>
+      </div>
+      <h3>Peaceful Study Hours</h3>
+      <p>Peaceful study hours help students focus better and learn effectively.</p>
+    </div>
+
+  </div>
+  <a href="programs.html" class="next-btn">Next →</a>
+
+</section>
+
+<!-- ===== Fullscreen Viewer ===== -->
+<div class="fullscreen-view" id="fullscreenView">
+  <button class="close-btn" id="closeBtn">&times;</button>
+  <img src="" alt="Full View" id="fullImage">
+</div>
+
+<script>
+  // Image slider and fullscreen logic
+  document.querySelectorAll('.card-images').forEach(card => {
+    const images = card.querySelectorAll('img');
+    const nextBtn = card.querySelector('.next-btn');
+    const prevBtn = card.querySelector('.prev-btn');
+    let index = 0;
+
+    nextBtn.addEventListener('click', () => {
+      images[index].classList.remove('active');
+      index = (index + 1) % images.length;
+      images[index].classList.add('active');
+    });
+
+    prevBtn.addEventListener('click', () => {
+      images[index].classList.remove('active');
+      index = (index - 1 + images.length) % images.length;
+      images[index].classList.add('active');
+    });
+
+    // Fullscreen view on click
+    images.forEach(img => {
+      img.addEventListener('click', () => {
+        const fullView = document.getElementById('fullscreenView');
+        const fullImage = document.getElementById('fullImage');
+        fullImage.src = img.src;
+        fullView.style.display = 'flex';
+      });
+    });
+  });
+
+  // Close fullscreen view
+  document.getElementById('closeBtn').addEventListener('click', () => {
+    document.getElementById('fullscreenView').style.display = 'none';
+  });
+
+  document.getElementById('fullscreenView').addEventListener('click', (e) => {
+    if (e.target.id === 'fullscreenView') {
+      document.getElementById('fullscreenView').style.display = 'none';
+    }
+  });
+</script>
+
+</body>
+</html>
